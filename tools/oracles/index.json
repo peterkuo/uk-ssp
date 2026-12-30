@@ -1,0 +1,1019 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "uk-ssp",
+  "cases": [
+    {
+      "id": "UK-SSP-01-2026-DEFAULT-FULLTIME-2WK",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-30",
+      "input": {
+        "aweGbp": "450.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "10"
+      },
+      "expected": {
+        "isReformRule": true,
+        "eligible": true,
+        "waitingDaysApplied": "0",
+        "payableQualifyingDays": "10",
+        "weeklyRatePence": "12325",
+        "dailyRatePence": "2465",
+        "totalSspPence": "24650",
+        "uses80PercentAwe": false,
+        "ssp2025TotalPence": "16625",
+        "reformGainPence": "8025",
+        "reformGainDays": "3"
+      },
+      "kind": "official-example",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-12-30 (uk-ssp-2026): AWE £450.00/wk, 5 QDs/wk, 10 sick QDs -> totalSspPence=24650p."
+      ]
+    },
+    {
+      "id": "UK-SSP-02-2026-DAY1-SINGLE-DAY",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-04-06",
+      "input": {
+        "aweGbp": "500.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "1"
+      },
+      "expected": {
+        "eligible": true,
+        "waitingDaysApplied": "0",
+        "payableQualifyingDays": "1",
+        "weeklyRatePence": "12325",
+        "dailyRatePence": "2465",
+        "totalSspPence": "2465",
+        "ssp2025TotalPence": "0",
+        "reformGainPence": "2465"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-04-06 (uk-ssp-2026): AWE £500.00/wk, 5 QDs/wk, 1 sick QDs -> totalSspPence=2465p."
+      ]
+    },
+    {
+      "id": "UK-SSP-03-2026-SHORT-3DAY-NO-WAIT",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "500.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "3"
+      },
+      "expected": {
+        "eligible": true,
+        "waitingDaysApplied": "0",
+        "payableQualifyingDays": "3",
+        "totalSspPence": "7395",
+        "ssp2025TotalPence": "0",
+        "reformGainPence": "7395",
+        "reformGainDays": "3"
+      },
+      "kind": "official-example",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £500.00/wk, 5 QDs/wk, 3 sick QDs -> totalSspPence=7395p."
+      ]
+    },
+    {
+      "id": "UK-SSP-04-2026-PARTTIME-80PCT-BELOW-LEL",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "110.00",
+        "qualifyingDaysPerWeek": "3",
+        "sickQualifyingDays": "6"
+      },
+      "expected": {
+        "eligible": true,
+        "uses80PercentAwe": true,
+        "awe80Pence": "8800",
+        "weeklyRatePence": "8800",
+        "dailyRatePence": "2934",
+        "payableQualifyingDays": "6",
+        "totalSspPence": "17600",
+        "ssp2025TotalPence": "0",
+        "reformGainPence": "17600"
+      },
+      "kind": "official-example",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £110.00/wk, 3 QDs/wk, 6 sick QDs -> totalSspPence=17600p."
+      ]
+    },
+    {
+      "id": "UK-SSP-05-2026-AWE-80PCT-CEIL-PENNY",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "100.01",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "5"
+      },
+      "expected": {
+        "awe80Pence": "8001",
+        "uses80PercentAwe": true,
+        "weeklyRatePence": "8001",
+        "dailyRatePence": "1601",
+        "totalSspPence": "8001"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £100.01/wk, 5 QDs/wk, 5 sick QDs -> totalSspPence=8001p."
+      ]
+    },
+    {
+      "id": "UK-SSP-06-2026-CROSSOVER-BELOW-154-05",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "154.05",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "5"
+      },
+      "expected": {
+        "awe80Pence": "12324",
+        "uses80PercentAwe": true,
+        "weeklyRatePence": "12324",
+        "totalSspPence": "12324"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £154.05/wk, 5 QDs/wk, 5 sick QDs -> totalSspPence=12324p."
+      ]
+    },
+    {
+      "id": "UK-SSP-07-2026-CROSSOVER-EXACT-154-06-CEIL",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "154.06",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "5"
+      },
+      "expected": {
+        "awe80Pence": "12325",
+        "uses80PercentAwe": true,
+        "weeklyRatePence": "12325",
+        "totalSspPence": "12325"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £154.06/wk, 5 QDs/wk, 5 sick QDs -> totalSspPence=12325p."
+      ]
+    },
+    {
+      "id": "UK-SSP-08-2026-CROSSOVER-ABOVE-154-07",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "154.07",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "5"
+      },
+      "expected": {
+        "awe80Pence": "12326",
+        "uses80PercentAwe": false,
+        "weeklyRatePence": "12325",
+        "totalSspPence": "12325"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £154.07/wk, 5 QDs/wk, 5 sick QDs -> totalSspPence=12325p."
+      ]
+    },
+    {
+      "id": "UK-SSP-09-2026-3QD-DAILY-CEIL-1DAY",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "400.00",
+        "qualifyingDaysPerWeek": "3",
+        "sickQualifyingDays": "1"
+      },
+      "expected": {
+        "weeklyRatePence": "12325",
+        "dailyRatePence": "4109",
+        "totalSspPence": "4109"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £400.00/wk, 3 QDs/wk, 1 sick QDs -> totalSspPence=4109p."
+      ]
+    },
+    {
+      "id": "UK-SSP-10-2026-3QD-DAILY-CEIL-2DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "400.00",
+        "qualifyingDaysPerWeek": "3",
+        "sickQualifyingDays": "2"
+      },
+      "expected": {
+        "weeklyRatePence": "12325",
+        "dailyRatePence": "4109",
+        "totalSspPence": "8217"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £400.00/wk, 3 QDs/wk, 2 sick QDs -> totalSspPence=8217p."
+      ]
+    },
+    {
+      "id": "UK-SSP-11-2026-3QD-FULL-WEEK-EXACT",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "400.00",
+        "qualifyingDaysPerWeek": "3",
+        "sickQualifyingDays": "3"
+      },
+      "expected": {
+        "weeklyRatePence": "12325",
+        "totalSspPence": "12325"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £400.00/wk, 3 QDs/wk, 3 sick QDs -> totalSspPence=12325p."
+      ]
+    },
+    {
+      "id": "UK-SSP-12-2026-7QD-DAILY-CEIL-1DAY",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "400.00",
+        "qualifyingDaysPerWeek": "7",
+        "sickQualifyingDays": "1"
+      },
+      "expected": {
+        "weeklyRatePence": "12325",
+        "dailyRatePence": "1761",
+        "totalSspPence": "1761"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £400.00/wk, 7 QDs/wk, 1 sick QDs -> totalSspPence=1761p."
+      ]
+    },
+    {
+      "id": "UK-SSP-13-2026-1QD-FULL-WEEKLY-RATE",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "400.00",
+        "qualifyingDaysPerWeek": "1",
+        "sickQualifyingDays": "1"
+      },
+      "expected": {
+        "maxPayableDays": "28",
+        "dailyRatePence": "12325",
+        "totalSspPence": "12325"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £400.00/wk, 1 QDs/wk, 1 sick QDs -> totalSspPence=12325p."
+      ]
+    },
+    {
+      "id": "UK-SSP-14-2026-MAX-28WK-5QD-140DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "600.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "140"
+      },
+      "expected": {
+        "payableQualifyingDays": "140",
+        "cappedAt28Weeks": false,
+        "totalSspPence": "345100",
+        "ssp2025PayableDays": "137",
+        "ssp2025TotalPence": "325375",
+        "reformGainPence": "19725"
+      },
+      "kind": "official-example",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £600.00/wk, 5 QDs/wk, 140 sick QDs -> totalSspPence=345100p."
+      ]
+    },
+    {
+      "id": "UK-SSP-15-2026-OVER-28WK-CAPPED-150DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "600.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "150"
+      },
+      "expected": {
+        "payableQualifyingDays": "140",
+        "cappedAt28Weeks": true,
+        "totalSspPence": "345100",
+        "ssp2025PayableDays": "140",
+        "ssp2025TotalPence": "332500",
+        "reformGainPence": "12600"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £600.00/wk, 5 QDs/wk, 150 sick QDs -> totalSspPence=345100p."
+      ]
+    },
+    {
+      "id": "UK-SSP-16-2026-ZERO-AWE",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "0.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "5"
+      },
+      "expected": {
+        "eligible": false,
+        "weeklyRatePence": "0",
+        "payableQualifyingDays": "0",
+        "totalSspPence": "0"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £0.00/wk, 5 QDs/wk, 5 sick QDs -> totalSspPence=0p."
+      ]
+    },
+    {
+      "id": "UK-SSP-17-2026-ZERO-SICK-DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "450.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "0"
+      },
+      "expected": {
+        "eligible": false,
+        "payableQualifyingDays": "0",
+        "totalSspPence": "0"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "Employment-Rights-Act-2026-SSP-Day1-80pctAWE-123.25-CEIL"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-06-15 (uk-ssp-2026): AWE £450.00/wk, 5 QDs/wk, 0 sick QDs -> totalSspPence=0p."
+      ]
+    },
+    {
+      "id": "UK-SSP-18-2025-LEGACY-DEFAULT-2WK",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-12-30",
+      "input": {
+        "aweGbp": "450.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "10"
+      },
+      "expected": {
+        "isReformRule": false,
+        "eligible": true,
+        "waitingDaysApplied": "3",
+        "payableQualifyingDays": "7",
+        "weeklyRatePence": "11875",
+        "dailyRatePence": "2375",
+        "totalSspPence": "16625",
+        "reformGainPence": "8025"
+      },
+      "kind": "official-example",
+      "ruleVersion": "uk-ssp-2025",
+      "sourceRefs": [
+        "GOV.UK-SSP-2025-26-Legacy-118.75-LEL125-3Wait"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2025-12-30 (uk-ssp-2025): AWE £450.00/wk, 5 QDs/wk, 10 sick QDs -> totalSspPence=16625p."
+      ]
+    },
+    {
+      "id": "UK-SSP-19-2025-LEGACY-LEL-BELOW-124-99",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-12-30",
+      "input": {
+        "aweGbp": "124.99",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "10"
+      },
+      "expected": {
+        "eligible": false,
+        "blockedByLel": true,
+        "weeklyRatePence": "0",
+        "payableQualifyingDays": "0",
+        "totalSspPence": "0",
+        "ssp2026TotalPence": "19999",
+        "reformGainPence": "19999"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2025",
+      "sourceRefs": [
+        "GOV.UK-SSP-2025-26-Legacy-118.75-LEL125-3Wait"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2025-12-30 (uk-ssp-2025): AWE £124.99/wk, 5 QDs/wk, 10 sick QDs -> totalSspPence=0p."
+      ]
+    },
+    {
+      "id": "UK-SSP-20-2025-LEGACY-LEL-EXACT-125-00",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-12-30",
+      "input": {
+        "aweGbp": "125.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "10"
+      },
+      "expected": {
+        "eligible": true,
+        "blockedByLel": false,
+        "weeklyRatePence": "11875",
+        "payableQualifyingDays": "7",
+        "totalSspPence": "16625",
+        "ssp2026TotalPence": "20000",
+        "reformGainPence": "3375"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2025",
+      "sourceRefs": [
+        "GOV.UK-SSP-2025-26-Legacy-118.75-LEL125-3Wait"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2025-12-30 (uk-ssp-2025): AWE £125.00/wk, 5 QDs/wk, 10 sick QDs -> totalSspPence=16625p."
+      ]
+    },
+    {
+      "id": "UK-SSP-21-2025-LEGACY-WAITING-3DAYS-ZERO",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-04-05",
+      "input": {
+        "aweGbp": "500.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "3"
+      },
+      "expected": {
+        "isReformRule": false,
+        "eligible": false,
+        "blockedByWaitingDays": true,
+        "waitingDaysApplied": "3",
+        "payableQualifyingDays": "0",
+        "totalSspPence": "0"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2025",
+      "sourceRefs": [
+        "GOV.UK-SSP-2025-26-Legacy-118.75-LEL125-3Wait"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2026-04-05 (uk-ssp-2025): AWE £500.00/wk, 5 QDs/wk, 3 sick QDs -> totalSspPence=0p."
+      ]
+    },
+    {
+      "id": "UK-SSP-22-2025-LEGACY-DAY4-FIRST-PAID-DAY",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-04-06",
+      "input": {
+        "aweGbp": "500.00",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "4"
+      },
+      "expected": {
+        "isReformRule": false,
+        "eligible": true,
+        "waitingDaysApplied": "3",
+        "payableQualifyingDays": "1",
+        "weeklyRatePence": "11875",
+        "dailyRatePence": "2375",
+        "totalSspPence": "2375"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2025",
+      "sourceRefs": [
+        "GOV.UK-SSP-2025-26-Legacy-118.75-LEL125-3Wait"
+      ],
+      "derivation": [
+        "Independent hand calculation on 2025-04-06 (uk-ssp-2025): AWE £500.00/wk, 5 QDs/wk, 4 sick QDs -> totalSspPence=2375p."
+      ]
+    },
+    {
+      "id": "UK-SSP-23-2026-RATIONAL-PRECISION-100-03-3QD-2DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "100.03",
+        "qualifyingDaysPerWeek": "3",
+        "sickQualifyingDays": "2"
+      },
+      "expected": {
+        "isReformRule": true,
+        "eligible": true,
+        "uses80PercentAwe": true,
+        "weeklyRatePence": "8003",
+        "totalSspPence": "5335"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "SSCBA-1992-s157-SSP-Reg11-Exact-Rational-CEIL"
+      ],
+      "derivation": [
+        "Exact rational precision: min(10003 * 4, 12325 * 5) * 2 / (5 * 3) = 80024 / 15 = 5334.933... -> single payment-period CEIL = 5335p (£53.35), NOT premature weekly CEIL 5336p."
+      ]
+    },
+    {
+      "id": "UK-SSP-24-2026-RATIONAL-PRECISION-100-03-5QD-10DAYS",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "aweGbp": "100.03",
+        "qualifyingDaysPerWeek": "5",
+        "sickQualifyingDays": "10"
+      },
+      "expected": {
+        "isReformRule": true,
+        "eligible": true,
+        "uses80PercentAwe": true,
+        "weeklyRatePence": "8003",
+        "totalSspPence": "16005"
+      },
+      "kind": "boundary",
+      "ruleVersion": "uk-ssp-2026",
+      "sourceRefs": [
+        "SSCBA-1992-s157-SSP-Reg11-Exact-Rational-CEIL"
+      ],
+      "derivation": [
+        "Exact rational precision: min(10003 * 4, 12325 * 5) * 10 / (5 * 5) = 400120 / 25 = 16004.8 -> single payment-period CEIL = 16005p (£160.05), NOT premature weekly CEIL 16006p."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "154.06",
+          15406
+        ],
+        [
+          "123.25",
+          12325
+        ],
+        [
+          "1,000.00",
+          null
+        ],
+        [
+          "123.255",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "100000.00",
+          10000000
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "UK-SSP-AMOUNT-001: Exact GBP pence (0.00..100000.00) with decimal dot, strictly rejecting thousands commas (1,000.00) and sub-penny precision (123.255)"
+    },
+    "fields": {
+      "aweField": {
+        "field": "aweGbp",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "valid": [
+          "450.00",
+          24650
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ],
+          [
+            "123.255",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ],
+          [
+            "0.00",
+            0
+          ]
+        ],
+        "basis": "UK-SSP-FIELD-AWE-001: Average Weekly Earnings accepts 0.00..100000.00 GBP and retracts on empty, negative, grouped, sub-penny, or >100000.00"
+      },
+      "qualifyingDaysField": {
+        "field": "qualifyingDaysPerWeek",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "valid": [
+          "5",
+          24650
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "8",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ],
+          [
+            "1",
+            123250
+          ],
+          [
+            "7",
+            17608
+          ]
+        ],
+        "basis": "UK-SSP-FIELD-QDS-001: Qualifying Days per Week accepts integer 1..7 and retracts on 0, 8, fractional, or empty"
+      },
+      "sickDaysField": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "valid": [
+          "10",
+          24650
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "211",
+            null
+          ],
+          [
+            "3.5",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "210",
+            345100
+          ]
+        ],
+        "basis": "UK-SSP-FIELD-SICK-001: Sick Qualifying Days accepts integer 0..210 and retracts on negative, >210, fractional, or empty"
+      }
+    },
+    "boundaries": {
+      "awe80Crossover2026": {
+        "field": "aweGbp",
+        "outputId": "weeklyRatePence",
+        "evaluationDate": "2026-12-30",
+        "before": [
+          {
+            "aweGbp": "154.05",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          12324
+        ],
+        "at": [
+          {
+            "aweGbp": "154.06",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          12325
+        ],
+        "after": [
+          {
+            "aweGbp": "154.07",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          12325
+        ],
+        "basis": "UK-SSP-BOUNDARY-CROSSOVER: 2026/27 80% AWE vs £123.25 flat rate crossover (£154.05 -> £123.24, £154.06 -> CEIL £123.25, £154.07 -> capped £123.25)"
+      },
+      "awe80CeilPenny2026": {
+        "field": "aweGbp",
+        "outputId": "weeklyRatePence",
+        "evaluationDate": "2026-12-30",
+        "before": [
+          {
+            "aweGbp": "100.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          8000
+        ],
+        "at": [
+          {
+            "aweGbp": "100.01",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          8001
+        ],
+        "after": [
+          {
+            "aweGbp": "100.02",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          8002
+        ],
+        "basis": "UK-SSP-BOUNDARY-CEIL: HMRC CEIL rounding on 80% AWE (£100.00 -> £80.00, £100.01 -> £80.01, £100.02 -> £80.02)"
+      },
+      "day1Entitlement2026": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "before": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "1"
+          },
+          2465
+        ],
+        "after": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "2"
+          },
+          4930
+        ],
+        "basis": "UK-SSP-BOUNDARY-DAY1: 2026/27 Day-1 entitlement with 0 waiting days (0 days -> £0, 1 day -> £24.65, 2 days -> £49.30)"
+      },
+      "max28WeeksCap2026": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "before": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "139"
+          },
+          342635
+        ],
+        "at": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "140"
+          },
+          345100
+        ],
+        "after": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "141"
+          },
+          345100
+        ],
+        "basis": "UK-SSP-BOUNDARY-28WK: 28-week statutory cap at 5 QDs/wk (139 days -> £3,426.35, 140 days -> £3,451.00, 141 days -> capped £3,451.00)"
+      },
+      "legacyLelThreshold2025": {
+        "field": "aweGbp",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2025-12-30",
+        "before": [
+          {
+            "aweGbp": "124.99",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10"
+          },
+          0
+        ],
+        "at": [
+          {
+            "aweGbp": "125.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10"
+          },
+          16625
+        ],
+        "after": [
+          {
+            "aweGbp": "125.01",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10"
+          },
+          16625
+        ],
+        "basis": "UK-SSP-BOUNDARY-LEL2025: 2025/26 £125.00/wk Lower Earnings Limit (£124.99 -> £0, £125.00 -> £166.25, £125.01 -> £166.25)"
+      },
+      "legacyWaitingDays2025": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2025-12-30",
+        "before": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "3"
+          },
+          0
+        ],
+        "at": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "4"
+          },
+          2375
+        ],
+        "after": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "5"
+          },
+          4750
+        ],
+        "basis": "UK-SSP-BOUNDARY-WAIT2025: 2025/26 3 unpaid waiting days (3 days -> £0, 4 days -> £23.75, 5 days -> £47.50)"
+      },
+      "dailyCeil3Qd2026": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "evaluationDate": "2026-12-30",
+        "before": [
+          {
+            "aweGbp": "400.00",
+            "qualifyingDaysPerWeek": "3",
+            "sickQualifyingDays": "1"
+          },
+          4109
+        ],
+        "at": [
+          {
+            "aweGbp": "400.00",
+            "qualifyingDaysPerWeek": "3",
+            "sickQualifyingDays": "2"
+          },
+          8217
+        ],
+        "after": [
+          {
+            "aweGbp": "400.00",
+            "qualifyingDaysPerWeek": "3",
+            "sickQualifyingDays": "3"
+          },
+          12325
+        ],
+        "basis": "UK-SSP-BOUNDARY-3QD: HMRC CEIL daily/total rounding on 3 QDs/wk (1 day -> £41.09, 2 days -> £82.17, 3 days -> £123.25 exact)"
+      },
+      "timelineReformSwitchDate": {
+        "field": "sickQualifyingDays",
+        "outputId": "totalSspPence",
+        "before": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10",
+            "evaluationDate": "2026-04-05"
+          },
+          16625
+        ],
+        "at": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10",
+            "evaluationDate": "2026-04-06"
+          },
+          24650
+        ],
+        "after": [
+          {
+            "aweGbp": "450.00",
+            "qualifyingDaysPerWeek": "5",
+            "sickQualifyingDays": "10",
+            "evaluationDate": "2026-12-30"
+          },
+          24650
+        ],
+        "basis": "UK-SSP-BOUNDARY-DATE: RuleSet timeline boundary on 6 April 2026 (2026-04-05 -> uk-ssp-2025 £166.25, 2026-04-06 -> uk-ssp-2026 £246.50, 2026-12-30 -> £246.50)"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "UK-SSP-AMOUNT-001: Exact GBP pence (0.00..100000.00) with decimal dot, strictly rejecting thousands commas (1,000.00) and sub-penny precision (123.255)",
+      "regional": true
+    },
+    "aweField": {
+      "kind": "field",
+      "basis": "UK-SSP-FIELD-AWE-001: Average Weekly Earnings accepts 0.00..100000.00 GBP and retracts on empty, negative, grouped, sub-penny, or >100000.00",
+      "regional": true
+    },
+    "qualifyingDaysField": {
+      "kind": "field",
+      "basis": "UK-SSP-FIELD-QDS-001: Qualifying Days per Week accepts integer 1..7 and retracts on 0, 8, fractional, or empty",
+      "regional": true
+    },
+    "sickDaysField": {
+      "kind": "field",
+      "basis": "UK-SSP-FIELD-SICK-001: Sick Qualifying Days accepts integer 0..210 and retracts on negative, >210, fractional, or empty",
+      "regional": true
+    },
+    "awe80Crossover2026": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-CROSSOVER: 2026/27 80% AWE vs £123.25 flat rate crossover (£154.05 -> £123.24, £154.06 -> CEIL £123.25, £154.07 -> capped £123.25)",
+      "regional": true
+    },
+    "awe80CeilPenny2026": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-CEIL: HMRC CEIL rounding on 80% AWE (£100.00 -> £80.00, £100.01 -> £80.01, £100.02 -> £80.02)",
+      "regional": true
+    },
+    "day1Entitlement2026": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-DAY1: 2026/27 Day-1 entitlement with 0 waiting days (0 days -> £0, 1 day -> £24.65, 2 days -> £49.30)",
+      "regional": true
+    },
+    "max28WeeksCap2026": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-28WK: 28-week statutory cap at 5 QDs/wk (139 days -> £3,426.35, 140 days -> £3,451.00, 141 days -> capped £3,451.00)",
+      "regional": true
+    },
+    "legacyLelThreshold2025": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-LEL2025: 2025/26 £125.00/wk Lower Earnings Limit (£124.99 -> £0, £125.00 -> £166.25, £125.01 -> £166.25)",
+      "regional": true
+    },
+    "legacyWaitingDays2025": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-WAIT2025: 2025/26 3 unpaid waiting days (3 days -> £0, 4 days -> £23.75, 5 days -> £47.50)",
+      "regional": true
+    },
+    "dailyCeil3Qd2026": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-3QD: HMRC CEIL daily/total rounding on 3 QDs/wk (1 day -> £41.09, 2 days -> £82.17, 3 days -> £123.25 exact)",
+      "regional": true
+    },
+    "timelineReformSwitchDate": {
+      "kind": "boundary",
+      "basis": "UK-SSP-BOUNDARY-DATE: RuleSet timeline boundary on 6 April 2026 (2026-04-05 -> uk-ssp-2025 £166.25, 2026-04-06 -> uk-ssp-2026 £246.50, 2026-12-30 -> £246.50)",
+      "regional": true
+    }
+  }
+}

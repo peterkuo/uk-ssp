@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "英國法定病假薪資試算（2026/27 Employment Rights Act 6 April 2026 改革：Day-1 起薪、廢除 £125 LEL、min(80% AWE, £123.25/wk) 含 HMRC CEIL 進位，並排對照 2025/26 舊制 3 天等待期與 £118.75/wk，上限 28 週）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "uk-ssp-2026-reform",
+      "name": "切換 2026/27 新制或 2025/26 舊制，輸入平均週薪 (AWE)、每週合格工作日 (1–7) 與病假合格日數 (0–210)，核對法定病假薪資總額、週率／日率、28 週上限與 2026 年 4 月改革差額",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 56px，首屏即見法定病假薪資、週率／日率、可領天數與 2026/27 vs 2025/26 改革差額",
+          "fallback": "保留完整數值輸入、加減步進、稅年切換與純文字複製區",
+          "reason": "英國受僱勞工於手機快速核對 2026 年 4 月起 Day-1 與 80% AWE 病假薪資"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對新舊制 SSP 細項、80% AWE 進位與匯出明細"
+        }
+      ]
+    }
+  ]
+}

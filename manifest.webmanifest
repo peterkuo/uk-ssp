@@ -1,0 +1,14 @@
+{
+  "name": "UK Statutory Sick Pay (SSP)",
+  "short_name": "UK SSP",
+  "description": "UK Statutory Sick Pay (SSP) Calculator (2026/27 Reform vs 2025/26 Legacy): 6 April 2026 Day-1 pay, LEL abolished, lower of £123.25/wk or 80% AWE, exact HMRC CEIL rounding offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

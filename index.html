@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-region="GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="UK Statutory Sick Pay (SSP) Calculator (2026/27 Reform vs 2025/26 Legacy): 6 April 2026 Employment Rights Act Day-1 pay, LEL abolished, lower of £123.25/wk or 80% AWE, exact HMRC CEIL rounding offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UK Statutory Sick Pay (SSP) Calculator — April 2026 Reform">
+  <meta property="og:description" content="100% offline UK Statutory Sick Pay calculator: 6 April 2026 Day-1 entitlement, LEL removed, min(80% AWE, £123.25/wk) vs 2025/26 legacy rules (£118.75/wk, £125 LEL, 3 waiting days).">
+  <title>UK Statutory Sick Pay (SSP)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="GB">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
+          <strong id="appTitle" data-text="appTitle">UK Statutory Sick Pay (SSP)</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">UK · 2026/27</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">UK 2026/27 Statutory Sick Pay reform (6 April 2026: Day-1 pay, LEL abolished, lower of £123.25/wk or 80% AWE). Check gov.uk/statutory-sick-pay for 6 April 2027 updates.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel2026">Statutory Sick Pay (2026/27 Reform)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Day-1 · Flat £123.25/wk</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroPayOut" dir="ltr">£246.50</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">10 payable QDs × £123.25/wk (5 QDs/wk) · 0 waiting days · +£80.25 vs 2025/26</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar2026Label">2026/27 Reform</span>
+            <div class="bar-track"><span id="bar2026Fill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="bar2026Val" class="bar-val num accent-text" dir="ltr">£246.50</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar2025Label">2025/26 Legacy</span>
+            <div class="bar-track"><span id="bar2025Fill" class="bar-fill" style="width:67.4%"></span></div>
+            <strong id="bar2025Val" class="bar-val num" dir="ltr">£166.25</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGainLabel">April 2026 Gain</span>
+            <div class="bar-track"><span id="barGainFill" class="bar-fill is-winner" style="width:32.6%"></span></div>
+            <strong id="barGainVal" class="bar-val num accent-text" dir="ltr">+£80.25</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWeeklyLabel">Weekly SSP Rate</span>
+            <strong id="weeklyRateOut" class="num accent-text" dir="ltr">£123.25/wk</strong>
+            <small id="weeklyRateSub" class="cell-sub">Capped at £123.25/wk flat rate (80% AWE is higher)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyLabel">Indicative Daily Rate</span>
+            <strong id="dailyRateOut" class="num" dir="ltr">£24.65/day</strong>
+            <small id="dailyRateSub" class="cell-sub num" dir="ltr">£123.25/wk ÷ 5 QDs/wk (period total uses exact rational CEIL)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDaysLabel">Payable Qualifying Days</span>
+            <strong id="payableDaysOut" class="num">10 days (2.0 wks)</strong>
+            <small id="payableDaysSub" class="cell-sub num">0 waiting days · max 28 wks (140 QDs)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiGainLabel">April 2026 Reform Impact</span>
+            <strong id="reformGainOut" class="num accent-text" dir="ltr">+£80.25</strong>
+            <small id="reformGainSub" class="cell-sub num" dir="ltr">2026/27 £246.50 vs 2025/26 £166.25 (+3 paid days)</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="ok">2026/27 pays £246.50 (10 QDs from Day 1 at £123.25/wk) — +£80.25 more than 2025/26 (£166.25, 7 QDs after 3 waiting days). SSP is taxable via PAYE (Income Tax &amp; Class 1 NIC if above thresholds); company sick pay offsets SSP.</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Quick UK SSP Scenarios (2026/27 vs 2025/26)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetFullTimeBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetFullTime">Full-Time · 2 Wks</button>
+            <button id="presetPartTimeBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPartTime">Part-Time · 80% AWE</button>
+            <button id="presetShort3DayBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetShort3Day">Short · 3 Days</button>
+            <button id="presetMax28WkBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMax28Wk">Max · 28 Weeks</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="taxYearLabel">Tax Year Rule Set (6 April 2026 Employment Rights Act)</span>
+          <div class="seg-grid-2" role="group">
+            <button id="taxYear2026Btn" type="button" class="seg-btn" aria-pressed="true" data-text="taxYear2026Btn">2026/27 Reform (Day-1 · 80% AWE)</button>
+            <button id="taxYear2025Btn" type="button" class="seg-btn" aria-pressed="false" data-text="taxYear2025Btn">2025/26 Legacy (3 Wait · £125 LEL)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="aweInput" class="label" data-text="aweLabel">Average Weekly Earnings — AWE (GBP/wk, 8-Week Reference)</label>
+            <button id="setCrossoverBtn" type="button" class="mini-action-btn" data-text="setCrossoverBtn">= ~£154.06 Cap</button>
+          </div>
+          <div class="stepper">
+            <button id="aweDown" type="button" aria-label="-25 GBP">−25</button>
+            <input size="1" id="aweInput" type="text" inputmode="decimal" autocomplete="off" data-min="£0.00" data-max="£100000.00" value="450.00" dir="ltr">
+            <button id="aweUp" type="button" aria-label="+25 GBP">+25</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="qdsInput" class="label" data-text="qdsLabel">Qualifying Days / Week (1–7)</label>
+            <div class="stepper">
+              <button id="qdsDown" type="button" aria-label="-1 qualifying day">−1</button>
+              <input size="1" id="qdsInput" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="7" value="5" dir="ltr">
+              <button id="qdsUp" type="button" aria-label="+1 qualifying day">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head-inline">
+              <label for="sickDaysInput" class="label" data-text="sickDaysLabel">Sick Qualifying Days (0–210)</label>
+              <button id="setMax28Btn" type="button" class="mini-action-btn" data-text="setMax28Btn">= 28 Wks</button>
+            </div>
+            <div class="stepper">
+              <button id="sickDaysDown" type="button" aria-label="-1 sick day">−1</button>
+              <input size="1" id="sickDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="210" value="10" dir="ltr">
+              <button id="sickDaysUp" type="button" aria-label="+1 sick day">+1</button>
+            </div>
+            <small id="sickDaysHintOut" class="field-hint">Max 28 weeks = 140 QDs at 5 QDs/wk · within 28-wk cap</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Exact BigInt pence (HMRC CEIL) · 2026/27 Day-1 &amp; min(80% AWE, £123.25) · Max 28 wks · PAYE taxable</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Active rule:</span>
+          <code id="traceRuleVal">uk-ssp-2026</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Include my earnings &amp; absence # link when sharing</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Share</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copy</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Print</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Select and copy the UK Statutory Sick Pay summary:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Close</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Local informational estimate only (Employment Rights Act 2026/27 &amp; SSCBA 1992). SSP is taxable via PAYE and offset by occupational/company sick pay. Verify on gov.uk/statutory-sick-pay.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row" hidden>
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Share app link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">6 April 2026 UK Statutory Sick Pay Reform (Employment Rights Act)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">PAYE Tax, National Insurance, Transitional Rules &amp; Company Sick Pay</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Privacy &amp; Local Calculation</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="uk-ssp.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=uk-ssp&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
