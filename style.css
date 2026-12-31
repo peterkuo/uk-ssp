@@ -696,6 +696,27 @@ dialog footer {
   .hero-foot-grid { grid-template-columns: minmax(0, 1fr) }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 12mm }
   body { background: #fff; padding: 0; min-height: 0 }
