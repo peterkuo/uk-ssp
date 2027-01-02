@@ -748,3 +748,6 @@ dialog footer {
   .stepper { grid-template-columns: minmax(0, 1fr) }
   .stepper input { border: 1px solid #cfd5d8; text-align: left; padding: 4px 8px }
 }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
